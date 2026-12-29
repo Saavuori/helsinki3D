@@ -1,7 +1,7 @@
 # Jätkäsaari as planned: where it comes from
 
-The plots, storeys, building types and rules were worked out in the Minecraft project of this repository and are reused
-by `pipeline/import_jatkasaari_plan.py`:
+The plots, storeys, building types and rules were worked out in the [Minecraft project](https://github.com/saavuori/jatkasaari_3d_minecraft) and are reused by
+`pipeline/import_jatkasaari_plan.py`. The `features/` paths below are in that repository.
 
 | Part | Source |
 |---|---|

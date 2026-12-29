@@ -1,6 +1,8 @@
-"""areas/jatkasaari_planned/: Jätkäsaari as planned, from the Minecraft project's plan table (../features).
+"""areas/jatkasaari_planned/: Jätkäsaari as planned, from the Minecraft project's plan table.
 
-    python pipeline/import_jatkasaari_plan.py
+    python pipeline/import_jatkasaari_plan.py [folder of the Minecraft project]
+
+The folder is ../jatkasaari_3d_minecraft if not given: https://github.com/saavuori/jatkasaari_3d_minecraft
 
 Reuses what that project worked out from the zoning plans and the sales brochures:
 - features/future_jatkasaari: PLOTS (storeys, towers, building type per plan unit), KESKUS, PARKS, and its rules for
@@ -16,6 +18,7 @@ import importlib
 import math
 import sys
 import tomllib
+from pathlib import Path
 
 import numpy as np
 import shapely
@@ -23,7 +26,9 @@ from shapely.geometry import LineString, Point, Polygon, shape
 
 import common as c
 
-REPO = c.ROOT.parent
+REPO = Path(sys.argv[1] if len(sys.argv) > 1 else c.ROOT.parent / "jatkasaari_3d_minecraft").resolve()
+if not (REPO / "features" / "future_jatkasaari").is_dir():
+    sys.exit(f"the Minecraft project is not in {REPO}; clone it there or give its folder")
 sys.path[:0] = [str(REPO / "scripts"), str(REPO / "features" / "future_jatkasaari"),
                 *(str(REPO / "features" / f) for f in ("hitas_aruba", "hitas_atolli", "hitas_ahdinlaituri"))]
 import future_jatkasaari as fj  # noqa: E402

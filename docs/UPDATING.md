@@ -31,7 +31,7 @@ A small change can be made on github.com alone: edit the file, open a pull reque
 | a planned block is now built | [Retire the plan](#a-plan-has-been-built) |
 | a tram route has changed | Nothing. The weekly refresh does it. |
 
-The workflow **Helsinki 3D · refresh data** also watches the city's own 3D map and photo service, and opens an issue
+The workflow **Refresh data** also watches the city's own 3D map and photo service, and opens an issue
 when something new appears there.
 
 ## Edit buildings
@@ -163,8 +163,13 @@ Then `python pipeline/check_sources.py --accept`.
 
 Delete its features from the planned area (or the whole folder when nothing is left) and make sure its outline is gone
 from `cut.geojson` too. If the building is newer than the mesh, the next refresh adds it to `new_buildings`. For
-Jätkäsaari, `python pipeline/import_jatkasaari_plan.py` does all this: it skips plots with a finished building. Review the
-diff, because it also overwrites edits made by hand.
+Jätkäsaari a script does all this: it skips plots with a finished building. It reads the plan table of the Minecraft
+project, so that must be cloned next to this repository. Review the diff, because it also overwrites edits made by hand.
+
+```sh
+git clone https://github.com/saavuori/jatkasaari_3d_minecraft ../jatkasaari_3d_minecraft
+python pipeline/import_jatkasaari_plan.py
+```
 
 ## If the build complains
 

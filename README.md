@@ -6,14 +6,13 @@ The trams, buses, metro trains, trains, ferries and ships are where their own tr
 ![South Harbour on a June evening](docs/day.jpg)
 ![The same view on a December afternoon](docs/dusk.jpg)
 
-It grew out of the [Minecraft Jätkäsaari](../README.md) in this repository and uses its plan data, sources and coordinate work.
+It grew out of the [Minecraft Jätkäsaari](https://github.com/saavuori/jatkasaari_3d_minecraft) project and uses its plan data, sources and coordinate work.
 
 ## Run it
 
 Node 22 and Python 3.11 or newer.
 
 ```sh
-cd helsinki3d
 npm install
 pip install -r pipeline/requirements.txt
 npm run areas          # builds public/world from areas/ and data/, about 15 s, offline
